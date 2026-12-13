@@ -4,7 +4,7 @@ A complete client-side web application that combines everything from the RabTech
 Full Stack Web Development internship: semantic and accessible HTML, a mobile-first design system,
 asynchronous JavaScript with a REST API, and live deployment.
 
-**Live demo:** _paste your Vercel / Netlify URL here_
+https://rabshop-capstone.vercel.app/
 
 **Demo login:** `demo@rab.com` / `Demo@123` (or register a new account)
 
