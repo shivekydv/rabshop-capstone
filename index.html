@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RabShop - capstone web app with login simulation, product catalog and CRUD">
+  <title>RabShop | Capstone Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="banner" class="banner" role="alert" hidden>
+    <span id="banner-msg"></span>
+    <button id="banner-close" class="btn small" type="button">Close</button>
+  </div>
+
+  <main id="auth-view" class="auth" hidden>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <h1 id="auth-title">RabShop</h1>
+      <p class="muted">Sign in to manage the product catalog.</p>
+      <div class="tabs" role="tablist" aria-label="Account">
+        <button id="tab-login" class="tab" type="button" role="tab" aria-selected="true">Log in</button>
+        <button id="tab-register" class="tab" type="button" role="tab" aria-selected="false">Register</button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <label for="l-email">Email</label>
+        <input id="l-email" name="email" type="email" required autocomplete="email">
+        <label for="l-pass">Password</label>
+        <input id="l-pass" name="password" type="password" required autocomplete="current-password">
+        <button class="btn block" type="submit">Log in</button>
+      </form>
+
+      <form id="register-form" novalidate hidden>
+        <label for="r-name">Full name</label>
+        <input id="r-name" name="name" type="text" required minlength="2" autocomplete="name">
+        <label for="r-email">Email</label>
+        <input id="r-email" name="email" type="email" required autocomplete="email">
+        <label for="r-pass">Password (min 6 characters)</label>
+        <input id="r-pass" name="password" type="password" required minlength="6" autocomplete="new-password">
+        <button class="btn block" type="submit">Create account</button>
+      </form>
+
+      <p id="auth-error" class="error" role="alert"></p>
+      <p class="muted small-text">Demo account: demo@rab.com / Demo@123
+        <button id="use-demo" class="link" type="button">Fill demo</button></p>
+    </section>
+  </main>
+
+  <div id="app-view" hidden>
+    <header class="top">
+      <h1>RabShop</h1>
+      <div class="top-actions">
+        <span class="muted">Hi, <span id="user-name"></span></span>
+        <button id="cart-toggle" class="btn ghost" type="button" aria-expanded="false" aria-controls="cart-panel">Cart (<span id="cart-count">0</span>)</button>
+        <button id="logout" class="btn ghost" type="button">Log out</button>
+      </div>
+    </header>
+
+    <aside id="cart-panel" class="cart" aria-label="Shopping cart" hidden>
+      <h2>Your cart</h2>
+      <ul id="cart-list"></ul>
+      <p>Total: <strong id="cart-total">$0.00</strong></p>
+      <button id="clear-cart" class="btn ghost small" type="button">Clear cart</button>
+    </aside>
+
+    <main class="content">
+      <section class="toolbar" aria-label="Catalog controls">
+        <div><label for="search">Search</label>
+          <input id="search" type="search" placeholder="Search products..." autocomplete="off"></div>
+        <div><label for="category">Category</label>
+          <select id="category"></select></div>
+        <div><label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="default">Default</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name A-Z</option>
+          </select></div>
+        <div class="toolbar-actions">
+          <button id="add-product" class="btn" type="button">Add product</button>
+          <button id="reset-catalog" class="btn ghost" type="button">Reset catalog</button>
+        </div>
+      </section>
+      <p id="status" class="muted" aria-live="polite"></p>
+      <ul id="grid" class="grid"></ul>
+    </main>
+  </div>
+
+  <dialog id="product-dialog" aria-labelledby="dialog-title">
+    <form id="product-form" novalidate>
+      <h2 id="dialog-title">Add product</h2>
+      <label for="p-title">Title</label>
+      <input id="p-title" name="title" type="text" required minlength="2" maxlength="80">
+      <label for="p-price">Price (USD)</label>
+      <input id="p-price" name="price" type="number" required min="0.01" step="0.01">
+      <label for="p-cat">Category</label>
+      <input id="p-cat" name="category" type="text" required maxlength="30" list="category-list">
+      <datalist id="category-list"></datalist>
+      <label for="p-img">Image URL (optional)</label>
+      <input id="p-img" name="image" type="url" placeholder="https://...">
+      <label for="p-desc">Description</label>
+      <textarea id="p-desc" name="description" rows="3" maxlength="300"></textarea>
+      <div class="row">
+        <button class="btn" type="submit">Save</button>
+        <button id="cancel-dialog" class="btn ghost" type="button">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
